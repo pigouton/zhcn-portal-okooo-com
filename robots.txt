@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pigouton.github.io/zhcn-portal-okooo-com/sitemap.xml

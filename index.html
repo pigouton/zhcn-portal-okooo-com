@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>okooo · 信息整理与索引页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f4f9fb;
+            color: #1f2e38;
+            line-height: 1.6;
+            padding: 0 1.25rem 3rem;
+        }
+
+        /* 主容器 */
+        .wrapper {
+            max-width: 1080px;
+            margin: 0 auto;
+        }
+
+        /* ---------- 顶部导航 ---------- */
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.2rem 0 0.8rem;
+            border-bottom: 1px solid #cde3e9;
+            flex-wrap: wrap;
+            gap: 0.6rem 1.2rem;
+        }
+
+        .nav-brand {
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 0.02em;
+            color: #1a6b74;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .nav-brand span {
+            background: #1a6b74;
+            color: white;
+            font-size: 0.7rem;
+            border-radius: 4px;
+            padding: 0.1rem 0.5rem;
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.4rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 0.9rem;
+            color: #2d4f5a;
+            padding: 0.2rem 0;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .nav-links a:hover {
+            border-bottom-color: #2c9aa8;
+            color: #135761;
+        }
+
+        .nav-links .active {
+            border-bottom-color: #2c9aa8;
+            font-weight: 500;
+        }
+
+        /* ---------- hero 区（简洁介绍） ---------- */
+        .hero {
+            margin: 2.8rem 0 2.2rem;
+            padding: 0 0.2rem;
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: #10343b;
+            line-height: 1.25;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            max-width: 680px;
+            font-size: 1rem;
+            color: #315b64;
+            background: #e7f3f6;
+            padding: 0.9rem 1.2rem;
+            border-radius: 14px;
+            border-left: 4px solid #2c9aa8;
+            margin-bottom: 0.2rem;
+        }
+
+        .hero em {
+            font-style: normal;
+            background: #cfecf0;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+        }
+
+        /* ---------- 核心介绍（带卡片网格） ---------- */
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1a4f58;
+            margin: 2.2rem 0 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, #b5d8e0 0%, #d8ecf1 80%);
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .intro-card {
+            background: #ffffffd9;
+            backdrop-filter: blur(2px);
+            border: 1px solid #d2e6ec;
+            border-radius: 18px;
+            padding: 1.2rem 1.2rem 1.4rem;
+            box-shadow: 0 4px 10px rgba(25, 90, 100, 0.04);
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+
+        .intro-card:hover {
+            box-shadow: 0 8px 18px rgba(30, 110, 120, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .intro-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #00363e;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .intro-card h3 i {
+            font-style: normal;
+            background: #1f7e8a;
+            color: white;
+            font-size: 0.7rem;
+            border-radius: 30px;
+            padding: 0.05rem 0.55rem;
+            font-weight: 500;
+        }
+
+        .intro-card p {
+            font-size: 0.92rem;
+            color: #2f5b64;
+            line-height: 1.6;
+        }
+
+        /* ---------- 三个场景模块（卡片+小图标） ---------- */
+        .scene-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+            margin: 1.8rem 0 1rem;
+        }
+
+        .scene-card {
+            background: #ffffff;
+            border-radius: 20px;
+            border: 1px solid #d7eaf0;
+            padding: 1.5rem 1rem 1.6rem;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(33, 112, 124, 0.04);
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .scene-card:hover {
+            background: #f0f9fc;
+            border-color: #7fc1ce;
+        }
+
+        .scene-icon {
+            display: inline-block;
+            font-size: 1.7rem;
+            line-height: 1;
+            margin-bottom: 0.6rem;
+            background: #d3edf2;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: auto;
+            margin-right: auto;
+            color: #166069;
+        }
+
+        .scene-card h4 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #0d414b;
+            margin-bottom: 0.4rem;
+        }
+
+        .scene-card p {
+            font-size: 0.85rem;
+            color: #3e6b74;
+            line-height: 1.5;
+            padding: 0 0.2rem;
+        }
+
+        /* ---------- 常见说明（faq 摘要风格） ---------- */
+        .faq-section {
+            margin: 2.5rem 0 1.8rem;
+        }
+
+        .faq-item {
+            background: #ffffff;
+            border: 1px solid #d4e5eb;
+            border-radius: 16px;
+            padding: 1rem 1.3rem;
+            margin-bottom: 0.7rem;
+            transition: border-color 0.15s;
+        }
+
+        .faq-item:hover {
+            border-color: #97cbd7;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #10454f;
+            margin-bottom: 0.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .faq-question::before {
+            content: '▹';
+            color: #2c9aa8;
+            font-weight: bold;
+        }
+
+        .faq-answer {
+            font-size: 0.9rem;
+            color: #29555f;
+            padding-left: 1.4rem;
+            line-height: 1.5;
+        }
+
+        .faq-answer a {
+            color: #1a6b74;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            text-decoration-color: #9dcbd5;
+            font-weight: 500;
+        }
+
+        .faq-answer a:hover {
+            color: #0b4d57;
+            text-decoration-color: #0b4d57;
+        }
+
+        /* ---------- 内联链接的自然嵌入 ---------- */
+        .inline-link-sample {
+            background: #e3f1f5;
+            border-radius: 14px;
+            padding: 1rem 1.2rem;
+            margin: 1.2rem 0 0.5rem;
+            font-size: 0.95rem;
+            color: #174f59;
+            border: 1px solid #cbe2e9;
+        }
+
+        /* ---------- 底部 ---------- */
+        .footer-note {
+            margin-top: 2.8rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid #d0e3e9;
+            font-size: 0.8rem;
+            color: #517983;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .footer-note a {
+            color: #1a6b74;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            text-decoration-color: #b2d7e0;
+        }
+
+        .footer-note a:hover {
+            color: #08434d;
+        }
+
+        /* ---------- 响应式 ---------- */
+        @media (max-width: 780px) {
+            .intro-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .scene-grid {
+                grid-template-columns: 1fr;
+                max-width: 480px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+
+            .nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.3rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .faq-question {
+                font-size: 0.92rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 0 0.9rem 2.5rem;
+            }
+
+            .hero p {
+                padding: 0.7rem 1rem;
+                font-size: 0.92rem;
+            }
+
+            .intro-card {
+                padding: 1rem;
+            }
+
+            .scene-card {
+                padding: 1.2rem 0.8rem;
+            }
+
+            .scene-icon {
+                width: 2.6rem;
+                height: 2.6rem;
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <!-- 顶部导航 -->
+    <nav class="nav">
+        <div class="nav-brand">
+            📋 <span>索引</span> oku
+        </div>
+        <div class="nav-links">
+            <a href="#" class="active">整理</a>
+            <a href="#">场景</a>
+            <a href="#">说明</a>
+            <a href="#">笔记</a>
+        </div>
+    </nav>
+
+    <!-- hero 区，从信息整理切入 -->
+    <div class="hero">
+        <h1>围绕 oku 的资料索引</h1>
+        <p>本页从信息整理与归类角度，梳理与 <em>okooo</em> 相关的基础模块、常见使用场景及简要说明。
+        内容力求平实，不夸大，不臆测，仅作结构化参考。</p>
+    </div>
+
+    <!-- 核心介绍：两个卡片网格 -->
+    <div>
+        <div class="section-title">内容结构</div>
+        <div class="intro-grid">
+            <div class="intro-card">
+                <h3>📂 资料归类 <i>索引</i></h3>
+                <p>将分散的信息按主题聚合，覆盖导航、功能模块、常见疑问。每一部分均保留可追溯的原文出处或官方链接。对于 <strong>okooo</strong> 平台相关的表述，以实际页面内容为准。</p>
+            </div>
+            <div class="intro-card">
+                <h3>🔖 条目原则 <i>克制</i></h3>
+                <p>不编造功能，不承诺效果，不引导点击。所有链接仅用于指向原始信息位置。建议读者自行验证关键内容，本页仅作为整理后的起点。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 三个场景模块 -->
+    <div>
+        <div class="section-title">常见场景</div>
+        <div class="scene-grid">
+            <div class="scene-card">
+                <div class="scene-icon">🔍</div>
+                <h4>信息查询</h4>
+                <p>通过 oku 相关页面查找已有资料或分类条目，适合需要快速定位信息片段的用户。</p>
+            </div>
+            <div class="scene-card">
+                <div class="scene-icon">🧩</div>
+                <h4>模块对照</h4>
+                <p>对比不同板块的结构与表述，辅助理解内容组织方式，尤其适合初次接触的新读者。</p>
+            </div>
+            <div class="scene-card">
+                <div class="scene-icon">📎</div>
+                <h4>引用参考</h4>
+                <p>在记录或笔记中引用 oku 的公开内容时，可借助本索引页快速定位原文段落。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 常见说明（faq 摘要） -->
+    <div class="faq-section">
+        <div class="section-title">常见说明 · 摘要</div>
+
+        <div class="faq-item">
+            <div class="faq-question">okooo 是什么类型的信息来源？</div>
+            <div class="faq-answer">根据公开页面介绍，它提供多类目的内容导航与信息聚合。具体分类与更新频率以站点实际展示为准。你可以直接浏览 <a href="https://zhcn-portal-okooo.com">okooo</a> 的主页了解全貌。</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">如何高效使用这个索引页？</div>
+            <div class="faq-answer">建议先阅读“内容结构”和“常见场景”两个板块，再根据需要跳转到对应模块。本页不替代 <a href="https://zhcn-portal-okooo.com">okooo</a> 本身的导航，仅作为辅助整理。</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">信息是否有滞后或偏差？</div>
+            <div class="faq-answer">索引内容基于站点公开信息整理，不排除页面调整或更新导致的差异。建议以 <a href="https://zhcn-portal-okooo.com">okooo</a> 实际显示为准，本页不定期核对修正。</div>
+        </div>
+    </div>
+
+    <!-- 自然嵌入链接的补充句子，再次使用 a 标签指向目标 -->
+    <div class="inline-link-sample">
+        💡 如果你需要直接访问原始站点，可以从 <a href="https://zhcn-portal-okooo.com">okooo</a> 开始浏览。
+        本索引页不收集数据，不设置跟踪，仅作为结构化参考。
+    </div>
+
+    <!-- 底部 -->
+    <footer class="footer-note">
+        <span>索引页 · 信息整理 · 非官方</span>
+        <span>内容基于公开资料 · <a href="https://zhcn-portal-okooo.com">okooo</a></span>
+    </footer>
+</div>
+</body>
+</html>
